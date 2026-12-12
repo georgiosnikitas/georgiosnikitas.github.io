@@ -7,14 +7,14 @@
   <meta name="description" content="Independent software studio by Georgios Nikitas. Downloadable software and web applications for individuals and small businesses." />
   <style>
     :root {
-      --bg: #0b0d12;
-      --panel: #12151c;
-      --panel-2: #181c25;
-      --text: #e7ebf2;
-      --muted: #9aa3b2;
-      --accent: #6ee7b7;
-      --accent-2: #60a5fa;
-      --border: #232836;
+      --bg: #0a0a0a;
+      --panel: #141414;
+      --panel-2: #1c1c1c;
+      --text: #ededed;
+      --muted: #a3a3a3;
+      --accent: #ffd66b;
+      --accent-2: #ffd66b;
+      --border: #2a2a2a;
       --radius: 14px;
       --max: 1080px;
     }
@@ -30,13 +30,19 @@
     a { color: var(--accent-2); text-decoration: none; }
     a:hover { text-decoration: underline; }
     html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    @media (max-width: 800px) {
+      html { scroll-padding-top: 132px; }
+    }
+    @media (max-width: 480px) {
+      html { scroll-padding-top: 176px; }
+    }
     .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
     header {
       position: sticky; top: 0; z-index: 100;
       padding: 14px 0;
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 13, 18, 0.85);
+      background: rgba(10, 10, 10, 0.85);
       backdrop-filter: saturate(140%) blur(10px);
       -webkit-backdrop-filter: saturate(140%) blur(10px);
     }
@@ -58,28 +64,20 @@
     .brand span { color: var(--accent); }
     nav ul {
       list-style: none; margin: 0; padding: 0;
-      display: flex; gap: 18px; flex-wrap: wrap;
+      display: flex; gap: 8px 18px; flex-wrap: wrap;
     }
-    nav a { color: var(--muted); font-size: 14px; }
+    nav a { display: flex; align-items: center; color: var(--muted); font-size: 14px; }
     nav a:hover { color: var(--text); text-decoration: none; }
+    nav a.nav-coffee { gap: 6px; color: var(--accent); }
+    .nav-coffee:hover span { text-decoration: underline; }
+    .nav-coffee:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    .hero { padding: 72px 0 48px; }
+    .hero { padding: clamp(40px, 6vw, 72px) 0 clamp(28px, 4vw, 48px); }
     .hero h1 {
       font-size: clamp(28px, 4.5vw, 44px);
       line-height: 1.15; margin: 0 0 16px; letter-spacing: -.5px;
     }
-    .hero p { color: var(--muted); font-size: 18px; max-width: 720px; margin: 0 0 28px; }
-    .cta {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent); color: #06281d;
-      padding: 12px 18px; border-radius: 999px;
-      font-weight: 600; font-size: 15px;
-    }
-    .cta.secondary {
-      background: transparent; color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero p { color: var(--muted); font-size: 18px; max-width: 720px; margin: 0; }
 
     section { padding: 56px 0; border-top: 1px solid var(--border); }
     section h2 {
@@ -101,11 +99,6 @@
       display: flex; flex-direction: column;
     }
     .card h3 { margin: 0 0 6px; font-size: 20px; }
-    .card .price {
-      font-size: 28px; font-weight: 700; color: var(--accent);
-      margin: 8px 0 4px;
-    }
-    .card .price small { font-size: 13px; color: var(--muted); font-weight: 500; }
     .card .tag {
       display: inline-block;
       background: var(--panel-2);
@@ -117,7 +110,7 @@
     .card ul { padding-left: 18px; margin: 12px 0 18px; color: var(--muted); }
     .card ul li { margin-bottom: 4px; }
     .card pre {
-      background: #0a0c12;
+      background: #050505;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px 14px;
@@ -142,12 +135,12 @@
       border: 1px solid var(--border); color: var(--text);
       background: var(--panel-2);
     }
-    .btn.primary { background: var(--accent); color: #06281d; border-color: transparent; }
+    .btn.primary { background: var(--accent); color: #2c1c06; border-color: transparent; }
     #products .btn { background: rgba(0, 0, 0, 0.35); cursor: pointer; }
     #products .btn.primary {
-      background: rgba(96, 165, 250, 0.16);
-      color: #bfdbfe;
-      border-color: rgba(96, 165, 250, 0.45);
+      background: rgba(255, 214, 107, 0.12);
+      color: var(--accent);
+      border-color: rgba(255, 214, 107, 0.45);
     }
     .btn.disabled,
     .btn[aria-disabled="true"] {
@@ -156,6 +149,18 @@
       pointer-events: none;
     }
     .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+    .coffee-content {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 20px 32px;
+    }
+    .coffee-content p { color: var(--text); max-width: 540px; margin: 0; }
+    .coffee-button {
+      background: var(--accent); color: #2c1c06; border-color: transparent;
+      border-radius: 999px; padding: 12px 20px; gap: 8px;
+      white-space: nowrap;
+    }
+    .coffee-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     .video-wrap {
       position: relative; padding-top: 56.25%;
@@ -171,43 +176,6 @@
       position: absolute; inset: 0;
       display: flex; align-items: center; justify-content: center;
       color: var(--muted); font-size: 14px; text-align: center; padding: 16px;
-    }
-
-    .pricing-table {
-      width: 100%; border-collapse: collapse;
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden;
-    }
-    .pricing-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .pricing-table th, .pricing-table td {
-      padding: 14px 16px; text-align: left;
-      border-bottom: 1px solid var(--border); font-size: 15px;
-    }
-    .pricing-table th { background: var(--panel-2); color: var(--muted); font-weight: 600; }
-    .pricing-table tr:last-child td { border-bottom: 0; }
-    @media (max-width: 720px) {
-      .pricing-table,
-      .pricing-table thead,
-      .pricing-table tbody,
-      .pricing-table tr,
-      .pricing-table th,
-      .pricing-table td { display: block; }
-      .pricing-table thead { display: none; }
-      .pricing-table tr { border-bottom: 2px solid var(--accent); margin-bottom: 12px; }
-      .pricing-table tr:last-child { border-bottom: 0; margin-bottom: 0; }
-      .pricing-table td {
-        display: grid;
-        grid-template-columns: minmax(96px, 38%) 1fr;
-        gap: 12px;
-        padding: 12px 16px;
-      }
-      .pricing-table td::before {
-        content: attr(data-label);
-        color: var(--muted);
-        font-weight: 600;
-      }
-      .pricing-table tr:last-child td { border-bottom: 1px solid var(--border); }
-      .pricing-table tr:last-child td:last-child { border-bottom: 0; }
     }
 
     .about p, .faq p { color: var(--muted); }
@@ -285,28 +253,47 @@
       </div>
       <nav>
         <ul>
+          <li>
+            <a class="nav-coffee" href="#support">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#coffee-cup"/></svg>
+              <span>Buy Me a Coffee</span>
+            </a>
+          </li>
           <li><a href="#products">Products</a></li>
           <li><a href="#product-details">Details</a></li>
-          <li><a href="#pricing">Pricing</a></li>
           <li><a href="#demos">Demos</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero" style="border-top: 0;">
+    <div class="hero">
       <div class="container">
         <h1>Practical software for individuals and small businesses.</h1>
-        <p style="max-width: none;">
-          I'm an indie software maker shipping small, focused products in my
-          own time — downloadable tools and lightweight web applications. Each
-          one is designed to do one job well, with transparent one-time pricing
-          and a clear license.
+        <p>
+          I build small, focused projects in my own time: command-line tools,
+          desktop apps, web apps, and firmware.
         </p>
+      </div>
+    </div>
+
+    <section id="support" aria-labelledby="coffee-heading">
+      <div class="container">
+        <h2 id="coffee-heading">Buy Me a Coffee</h2>
+        <div class="coffee-content">
+          <p>
+            If one of my apps saved you time or made your day a little easier,
+            a coffee helps me keep these projects running and make the next
+            update better. Thanks for using them, whether you chip in or not.
+          </p>
+          <a class="btn coffee-button" href="https://buymeacoffee.com/georgiosnikitas" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path id="coffee-cup" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Zm12 1h2a2.5 2.5 0 0 1 0 5h-2M8 6V3m4 3V3"/></svg>
+            Buy Me a Coffee
+          </a>
+        </div>
       </div>
     </section>
 
@@ -314,20 +301,14 @@
       <div class="container">
         <h2>Products</h2>
         <p class="lede" style="max-width: none;">
-          A focused lineup of products I design, build, and maintain myself —
-          some ready to use today, others actively taking shape. Available
-          releases are crafted with care for performance, privacy, and a clean
-          user experience. Paid products are offered as one-time purchases: pay
-          once and keep using the product under your license, with no
-          subscriptions, hidden fees, or recurring charges. PicoLoco is free
-          and open source under the MIT license.
+          Find the right tool for you, then visit its GitHub repository for
+          installation instructions, documentation, and updates.
         </p>
 
         <div class="grid">
           <article class="card">
-            <span class="tag">CLI application · One-time purchase</span>
+            <span class="tag">CLI application</span>
             <h3>Brain Break</h3>
-            <div class="price">€10 <small>EUR · one-time</small></div>
             <p style="color: var(--muted); margin: 6px 0 0;">
               An AI-powered terminal quiz app. Define quiz domains, answer
               AI-generated questions, and track your progress — all from a CLI.
@@ -335,10 +316,10 @@
             <ul>
               <li>Domain-based quizzes with adaptive difficulty and scoring</li>
               <li>Works with OpenAI, Anthropic, Gemini, GitHub Copilot, Ollama, or any OpenAI-compatible endpoint</li>
-              <li>Single-user personal license, updates included for the purchased major version</li>
+              <li>Track score trends, accuracy, and streaks for each domain</li>
             </ul>
             <div class="actions">
-              <a class="btn primary lemonsqueezy-button" href="https://georgiosnikitas.lemonsqueezy.com/checkout/buy/8581b2a9-5a89-45af-9367-d93acb044147?embed=1">Buy a license</a>
+              <a class="btn primary" href="https://github.com/georgiosnikitas/brain-break" target="_blank" rel="noopener">View on GitHub</a>
               <a class="btn" href="#brain-break-details">Learn more</a>
               <a class="btn" href="#demos">Watch demo</a>
               <button class="btn" onclick="navigator.clipboard.writeText('npm install -g brain-break').then(()=>{this.textContent='Copied! Paste in your terminal';setTimeout(()=>{this.textContent='📋 Install'},2000)})">📋 Install</button>
@@ -346,9 +327,8 @@
           </article>
 
           <article class="card">
-            <span class="tag">macOS app · One-time purchase</span>
+            <span class="tag">macOS app</span>
             <h3>Moodito</h3>
-            <div class="price">€15 <small>EUR · one-time</small></div>
             <p style="color: var(--muted); margin: 6px 0 0;">
               A tiny, privacy-first macOS menu bar companion that reads your
               face through the webcam and shows how you feel right now — as a
@@ -357,10 +337,10 @@
             <ul>
               <li>Live emotion in the menu bar, on-device insights, charts, and an AI-powered wellbeing report</li>
               <li>Bring your own AI provider — Anthropic, Gemini, OpenAI, any OpenAI-compatible endpoint, or local Ollama</li>
-              <li>Single-user personal license unlocking custom date ranges; updates included for the purchased major version</li>
+              <li>Export your detection history as CSV or erase it at any time</li>
             </ul>
             <div class="actions">
-              <a class="btn primary lemonsqueezy-button" href="https://georgiosnikitas.lemonsqueezy.com/checkout/buy/f1d3daba-0f44-4019-a9dd-b9b067cf3d34?embed=1">Buy a license</a>
+              <a class="btn primary" href="https://github.com/georgiosnikitas/moodito" target="_blank" rel="noopener">View on GitHub</a>
               <a class="btn" href="#moodito-details">Learn more</a>
               <a class="btn" href="#demos">Watch demo</a>
               <button class="btn" onclick="navigator.clipboard.writeText('brew trust georgiosnikitas/moodito\nbrew tap georgiosnikitas/moodito\nbrew install --cask moodito').then(()=>{this.textContent='Copied! Paste in your terminal';setTimeout(()=>{this.textContent='📋 Install'},2000)})">📋 Install</button>
@@ -368,9 +348,8 @@
           </article>
 
           <article class="card">
-            <span class="tag">Pico 2 W firmware · Free &amp; open source</span>
+            <span class="tag">Pico 2 W firmware</span>
             <h3>PicoLoco</h3>
-            <div class="price">Free <small>MIT · open source</small></div>
             <p style="color: var(--muted); margin: 6px 0 0;">
               Turns a bare Raspberry Pi Pico 2 W into a Spotify remote for your
               home network — a polished browser console anyone on the LAN can
@@ -389,9 +368,8 @@
           </article>
 
           <article class="card">
-            <span class="tag">CLI application · One-time purchase</span>
-            <h3>Commit Whisper Single</h3>
-            <div class="price">€10 <small>EUR · one-time</small></div>
+            <span class="tag">CLI application</span>
+            <h3>Commit Whisper</h3>
             <p style="color: var(--muted); margin: 6px 0 0;">
               Deterministic git history analysis with a grounded,
               bring-your-own-key AI narrative — a terminal-native CLI. Analyze
@@ -401,10 +379,10 @@
             <ul>
               <li>Six deterministic metric groups: cadence, ownership, message quality, branching, churn, and health</li>
               <li>Optional grounded AI narrative &amp; coaching report, kept anchored to the metrics</li>
-              <li>Single-user license; updates included for the purchased major version</li>
+              <li>Scriptable for use in CI pipelines</li>
             </ul>
             <div class="actions">
-              <a class="btn primary lemonsqueezy-button" href="https://georgiosnikitas.lemonsqueezy.com/checkout/buy/453e649e-a537-4438-9b2e-608c7695532c?embed=1">Buy a license</a>
+              <a class="btn primary" href="https://github.com/georgiosnikitas/commit-whisper" target="_blank" rel="noopener">View on GitHub</a>
               <a class="btn" href="#commit-whisper-details">Learn more</a>
               <a class="btn" href="#demos">Watch demo</a>
               <button class="btn" onclick="navigator.clipboard.writeText('npm install -g commit-whisper').then(()=>{this.textContent='Copied! Paste in your terminal';setTimeout(()=>{this.textContent='📋 Install'},2000)})">📋 Install</button>
@@ -412,33 +390,8 @@
           </article>
 
           <article class="card">
-            <span class="tag">CLI application · One-time purchase</span>
-            <h3>Commit Whisper Unlimited</h3>
-            <div class="price">€100 <small>EUR · one-time</small></div>
-            <p style="color: var(--muted); margin: 6px 0 0;">
-              Deterministic git history analysis with a grounded,
-              bring-your-own-key AI narrative — a terminal-native CLI. Analyze
-              any local or remote repo and render insights to HTML, Markdown,
-              terminal, or JSON. Licensed for unlimited users across a team or
-              organization.
-            </p>
-            <ul>
-              <li>Six deterministic metric groups: cadence, ownership, message quality, branching, churn, and health</li>
-              <li>Optional grounded AI narrative &amp; coaching report, kept anchored to the metrics</li>
-              <li>Unlimited-users license for teams; updates included for the purchased major version</li>
-            </ul>
-            <div class="actions">
-              <a class="btn primary lemonsqueezy-button" href="https://georgiosnikitas.lemonsqueezy.com/checkout/buy/0ae49a8b-0026-4cef-aa4e-3beeb230d59e?embed=1">Buy a license</a>
-              <a class="btn" href="#commit-whisper-details">Learn more</a>
-              <a class="btn" href="#demos">Watch demo</a>
-              <button class="btn" onclick="navigator.clipboard.writeText('npm install -g commit-whisper').then(()=>{this.textContent='Copied! Paste in your terminal';setTimeout(()=>{this.textContent='📋 Install'},2000)})">📋 Install</button>
-            </div>
-          </article>
-
-          <article class="card">
-            <span class="tag">Web application · One-time license</span>
+            <span class="tag">Web application</span>
             <h3>Auto Garage</h3>
-            <div class="price">€20 <small>EUR · one-time</small></div>
             <p style="color: var(--muted); margin: 6px 0 0;">
               A self-contained web application for managing an auto repair
               garage — runs entirely in the browser, no backend required.
@@ -446,10 +399,10 @@
             <ul>
               <li>Customers, vehicles, service visits, reminders, and statistics</li>
               <li>Local-first: data lives in browser storage; installable PWA, works offline</li>
-              <li>Single small-business license, intended for one independent garage</li>
+              <li>Back up and restore your data with JSON export and import</li>
             </ul>
             <div class="actions">
-              <a class="btn primary lemonsqueezy-button" href="https://georgiosnikitas.lemonsqueezy.com/checkout/buy/bdb7cd51-392a-401a-bf6d-716e237ac4ad?embed=1">Buy a license</a>
+              <a class="btn primary" href="https://github.com/georgiosnikitas/auto-garage" target="_blank" rel="noopener">View on GitHub</a>
               <a class="btn" href="#auto-garage-details">Learn more</a>
               <a class="btn" href="#demos">Watch demo</a>
               <a class="btn" href="https://auto-garage.georgiosnikitas.workers.dev" target="_blank" rel="noopener">🚀 Open app</a>
@@ -463,8 +416,7 @@
       <div class="container">
         <h2>Details</h2>
         <p class="lede" style="max-width: none;">
-          Full feature breakdown, supported platforms, and what is included with
-          each purchase.
+          Features, supported platforms, and instructions for getting started.
         </p>
 
         <div class="grid" style="grid-template-columns: 1fr;">
@@ -525,15 +477,7 @@ brew install brain-break</code></pre>
             <summary>🚀 Platform &amp; delivery</summary>
             <ul>
               <li>Cross-platform CLI — runs on macOS, Linux, and Windows wherever Node.js 22+ is available</li>
-              <li>Installed from npm or Homebrew; on first run, the app offers to enter an existing license key or purchase one</li>
-              <li>Updates included for the purchased major version</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="bb-sections">
-            <summary>📜 License</summary>
-            <ul>
-              <li>Single-user, personal-use license</li>
-              <li>Non-transferable; AI provider usage and any associated API costs are the buyer's responsibility</li>
+              <li>Install from npm or Homebrew</li>
             </ul>
             </details>
           </article>
@@ -564,7 +508,7 @@ brew install --cask moodito</code></pre>
             <ul>
               <li><strong>Live emotion in the menu bar</strong> — your current mood shown as an emoji + label (e.g. <code>😀 happy</code>), refreshed several times a second, with a Detected row showing the recognised emotion and its confidence</li>
               <li><strong>Insights submenu</strong> — a rich, at-a-glance dashboard built entirely from your own on-device history: an activity chart by hour of day, a per-emotion heatmap, and a statistics table of time spent and occurrences for every state</li>
-              <li><strong>Selectable date range</strong> — insights cover a live, sliding Last 24 Hours window by default; with an active license you can compute them over any custom Since / Range you like</li>
+              <li><strong>Live date range</strong> — insights cover a rolling Last 24 Hours window by default</li>
               <li><strong>AI-powered Mood Tip</strong> — ask your configured AI provider for a detailed, personalised wellbeing report over your selected range, and Save as PDF to export a polished, branded report with a full per-emotion breakdown</li>
               <li><strong>Bring your own AI provider</strong> — connect Anthropic, Gemini, OpenAI, any OpenAI-compatible endpoint, or local Ollama; credentials are stored locally and a built-in Test button verifies the connection</li>
               <li><strong>Adjustable sensitivity</strong> — fine-tune detection per emotion (Low / Normal / High) so Moodito reads your face the way you want</li>
@@ -588,15 +532,6 @@ brew install --cask moodito</code></pre>
               <li>macOS menu-bar-only app — small, fast, and out of your way</li>
               <li>Install in seconds with Homebrew — <code>brew install --cask moodito</code></li>
               <li>Everything except the optional Mood Tip stays entirely on your Mac; only the Mood Tip contacts the AI provider you explicitly configure</li>
-              <li>Updates included for the purchased major version</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="md-sections">
-            <summary>📜 License</summary>
-            <ul>
-              <li>Single-user, personal-use license</li>
-              <li>A license unlocks custom date ranges for the Insights; without one, the insights stay pinned to the live Last 24 Hours window</li>
-              <li>Non-transferable; AI provider usage and any associated API costs are the buyer's responsibility</li>
             </ul>
             </details>
           </article>
@@ -652,13 +587,6 @@ brew install --cask moodito</code></pre>
               <li>Firmware for the Raspberry Pi Pico 2 W; the console works in any modern browser on your LAN</li>
               <li>Source-only releases on GitHub — you build and flash the firmware yourself</li>
               <li>Free of charge; no license key or activation required</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="pl-sections">
-            <summary>📜 License</summary>
-            <ul>
-              <li>PicoLoco's own code is under the MIT License</li>
-              <li>Firmware binaries link Mongoose under GPLv2 and are therefore GPLv2-encumbered; see the repository's license notes</li>
             </ul>
             </details>
           </article>
@@ -726,15 +654,6 @@ brew install commit-whisper</code></pre>
             <ul>
               <li>Cross-platform CLI — runs on macOS, Linux, and Windows</li>
               <li>Install from npm or Homebrew, or with a prebuilt self-contained binary (no Node.js required)</li>
-              <li>Updates included for the purchased major version</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="cw-sections">
-            <summary>📜 License</summary>
-            <ul>
-              <li>MIT-licensed CLI and source code</li>
-              <li>Paid tiers — <strong>Single</strong> (single user) and <strong>Unlimited</strong> (unlimited users for teams) — enforced at runtime via an online license check</li>
-              <li>BYOK AI keys and git tokens stay on your machine; AI provider usage and any associated API costs are the buyer's responsibility</li>
             </ul>
             </details>
           </article>
@@ -773,7 +692,6 @@ brew install commit-whisper</code></pre>
               <li>📲 <strong>Install as app</strong> — installable PWA, works offline after first load (requires HTTPS).</li>
               <li>🔒 <strong>Data &amp; Privacy</strong> — built-in privacy dialog explaining local-only storage, backup recommendations, and device sharing — no data leaves the browser.</li>
               <li>☕ <strong>Buy Me a Coffee</strong> — optional support link in the overflow menu.</li>
-              <li>🔑 <strong>License management</strong> — optional Lemon Squeezy license-key gate with hard-block UI, demo mode, device deactivation, and key management.</li>
             </ul>
             </details>
             <details class="card-accordion" name="ag-sections">
@@ -789,102 +707,10 @@ brew install commit-whisper</code></pre>
               <li>Runs in any modern browser — desktop, tablet, or mobile</li>
               <li>Hosted version available; can also be self-hosted as a static site</li>
               <li>Installable as a PWA with full offline support after first load</li>
-              <li>Updates included for the purchased major version</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="ag-sections">
-            <summary>📜 License</summary>
-            <ul>
-              <li>Single small-business license</li>
-              <li>Intended for one independent garage</li>
+              <li>Free to use, with no license key or activation</li>
             </ul>
             </details>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing">
-      <div class="container">
-        <h2>Pricing</h2>
-        <p class="lede" style="max-width: none;">
-          Available paid products are sold as one-time purchases. There are no recurring subscription fees. PicoLoco is free and open source. Planned prices for unreleased products are shown for reference. Prices are in EUR and shown excluding VAT. Lemon Squeezy will calculate and add any applicable VAT or sales tax at checkout based on your location.
-        </p>
-
-        <div class="pricing-wrap">
-          <table class="pricing-table">
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>Type</th>
-              <th>License</th>
-              <th>Billing</th>
-              <th>Price</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="Product">Brain Break</td>
-              <td data-label="Type">CLI application</td>
-              <td data-label="License">Single user, personal use</td>
-              <td data-label="Billing">One-time</td>
-              <td data-label="Price">€10.00</td>
-            </tr>
-            <tr>
-              <td data-label="Product">Moodito</td>
-              <td data-label="Type">macOS app</td>
-              <td data-label="License">Single user, personal use</td>
-              <td data-label="Billing">One-time</td>
-              <td data-label="Price">€15.00</td>
-            </tr>
-            <tr>
-              <td data-label="Product">PicoLoco</td>
-              <td data-label="Type">Pico 2 W firmware</td>
-              <td data-label="License">MIT (open source)</td>
-              <td data-label="Billing">—</td>
-              <td data-label="Price">Free</td>
-            </tr>
-            <tr>
-              <td data-label="Product">Commit Whisper Single</td>
-              <td data-label="Type">CLI application</td>
-              <td data-label="License">Single user</td>
-              <td data-label="Billing">One-time</td>
-              <td data-label="Price">€10.00</td>
-            </tr>
-            <tr>
-              <td data-label="Product">Commit Whisper Unlimited</td>
-              <td data-label="Type">CLI application</td>
-              <td data-label="License">Unlimited users</td>
-              <td data-label="Billing">One-time</td>
-              <td data-label="Price">€100.00</td>
-            </tr>
-            <tr>
-              <td data-label="Product">Auto Garage</td>
-              <td data-label="Type">Web application</td>
-              <td data-label="License">Single small-business license</td>
-              <td data-label="Billing">One-time</td>
-              <td data-label="Price">€20.00</td>
-            </tr>
-          </tbody>
-          </table>
-        </div>
-
-        <p style="color: var(--muted); font-size: 14px; margin-top: 18px;">
-          <strong style="color: var(--text);">License activation:</strong>
-          all paid products include a built-in license-key activation flow.
-          After checkout, you receive a key by email; paste it into the app
-          to unlock it. Product pages and activation screens link back to the
-          relevant Lemon Squeezy checkout when you need a key.
-        </p>
-
-        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px;">
-          <a class="btn primary" href="https://georgiosnikitas.lemonsqueezy.com/" target="_blank" rel="noopener">
-            Visit the store →
-          </a>
-          <span style="color: var(--muted); font-size: 13px;">
-            All licenses are sold through my Lemon Squeezy storefront:
-            <a href="https://georgiosnikitas.lemonsqueezy.com/" target="_blank" rel="noopener">georgiosnikitas.lemonsqueezy.com</a>
-          </span>
         </div>
       </div>
     </section>
@@ -901,7 +727,7 @@ brew install commit-whisper</code></pre>
             <h3>Brain Break</h3>
             <div class="video-wrap">
               <a href="https://youtu.be/Rqoc28LSoNg" target="_blank" rel="noopener" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000 url('https://img.youtube.com/vi/Rqoc28LSoNg/hqdefault.jpg') center/cover no-repeat;">
-                <svg width="68" height="48" viewBox="0 0 68 48" style="filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2 0 34 0 34 0S12.8 0 7.5 1.7a8.5 8.5 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.5 8.5 0 0 0 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.7a8.5 8.5 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="red"/><path d="M27 35l18-11-18-11z" fill="#fff"/></svg>
+                <svg width="68" height="48" viewBox="0 0 68 48" style="filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2 0 34 0 34 0S12.8 0 7.5 1.7a8.5 8.5 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.5 8.5 0 0 0 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.7a8.5 8.5 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#ffd66b"/><path d="M27 35l18-11-18-11z" fill="#2c1c06"/></svg>
               </a>
             </div>
             <a class="btn" href="video-brain-break.mp4" download style="margin-top:12px;justify-content:center;">⬇ Download video (.mp4)</a>
@@ -910,7 +736,7 @@ brew install commit-whisper</code></pre>
           <div class="card">
             <h3>Moodito</h3>
             <div class="video-wrap">
-              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0e1117,#1a1c2e);">
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0a0a,#1c1c1c);">
                 <img src="moodito.png" alt="Moodito icon" style="width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));" />
               </div>
             </div>
@@ -920,7 +746,7 @@ brew install commit-whisper</code></pre>
           <div class="card">
             <h3>PicoLoco</h3>
             <div class="video-wrap">
-              <div style="position:absolute;inset:0;display:flex;gap:2px;background:#0e1117;">
+              <div style="position:absolute;inset:0;display:flex;gap:2px;background:#0a0a0a;">
                 <a href="raspberry-pi-pico-2-w.jpg" target="_blank" rel="noopener" style="flex:1;background:url('raspberry-pi-pico-2-w.jpg') center/contain no-repeat;" aria-label="Raspberry Pi Pico 2 W board running PicoLoco"></a>
                 <a href="picoloco.jpeg" target="_blank" rel="noopener" style="flex:1;background:url('picoloco.jpeg') center/contain no-repeat;" aria-label="PicoLoco console screenshot"></a>
               </div>
@@ -931,7 +757,7 @@ brew install commit-whisper</code></pre>
           <div class="card">
             <h3>Commit Whisper</h3>
             <div class="video-wrap">
-              <a href="commit-whisper-sample-report.html" target="_blank" rel="noopener" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0e1117,#1a1c2e);">
+              <a href="commit-whisper-sample-report.html" target="_blank" rel="noopener" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0a0a,#1c1c1c);">
                 <span style="font-size:48px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));">🤫</span>
               </a>
             </div>
@@ -942,7 +768,7 @@ brew install commit-whisper</code></pre>
             <h3>Auto Garage</h3>
             <div class="video-wrap">
               <a href="https://youtu.be/pAJurNhnXLo" target="_blank" rel="noopener" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000 url('https://img.youtube.com/vi/pAJurNhnXLo/hqdefault.jpg') center/cover no-repeat;">
-                <svg width="68" height="48" viewBox="0 0 68 48" style="filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2 0 34 0 34 0S12.8 0 7.5 1.7a8.5 8.5 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.5 8.5 0 0 0 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.7a8.5 8.5 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="red"/><path d="M27 35l18-11-18-11z" fill="#fff"/></svg>
+                <svg width="68" height="48" viewBox="0 0 68 48" style="filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2 0 34 0 34 0S12.8 0 7.5 1.7a8.5 8.5 0 0 0-6 6C0 13 0 24 0 24s0 11 1.5 16.3a8.5 8.5 0 0 0 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.7a8.5 8.5 0 0 0 6-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#ffd66b"/><path d="M27 35l18-11-18-11z" fill="#2c1c06"/></svg>
               </a>
             </div>
             <a class="btn" href="video-auto-garage.mp4" download style="margin-top:12px;justify-content:center;">⬇ Download video (.mp4)</a>
@@ -955,36 +781,27 @@ brew install commit-whisper</code></pre>
       <div class="container">
         <h2>FAQ</h2>
         <details>
-          <summary>How is the software delivered?</summary>
+          <summary>How do I get started?</summary>
           <p>
-            After checkout on Lemon Squeezy, you receive a license key by
-            email. Each product has its own delivery channel — Brain Break
-            and Commit Whisper are installed from npm or Homebrew, Auto
-            Garage runs in your browser (or can be self-hosted), Moodito is
-            downloaded as a standalone macOS menu bar app.
-            All of them then use the same activation flow: open the app, paste
-            your license key into the activation screen, and the product
-            unlocks. PicoLoco is free and open source — build and flash it
-            from the
-            <a href="https://github.com/georgiosnikitas/picoloco" target="_blank" rel="noopener">GitHub repository</a>;
-            no license key is needed.
+            Install Brain Break and Commit Whisper from npm or Homebrew, or
+            install Moodito with Homebrew on macOS. Open Auto Garage in your
+            browser or host it yourself. To use PicoLoco, build and flash the
+            firmware. Each <a href="#products">product card</a> links to its
+            GitHub repository for current instructions and requirements.
           </p>
         </details>
         <details>
-          <summary>Are there refunds?</summary>
+          <summary>Is Buy Me a Coffee required?</summary>
           <p>
-            All paid products offer a free demo so you can evaluate them
-            before buying (PicoLoco is free, so there is nothing to refund).
-            Because of this, refunds are limited to critical
-            defects and billing errors. See the full
-            <a href="refund-policy.html">Refund Policy</a> for details.
+            No. It's a voluntary way to support development, not a software
+            purchase. It doesn't provide a license or unlock any features.
           </p>
         </details>
         <details>
-          <summary>Is support included?</summary>
+          <summary>How can I get help?</summary>
           <p>
-            Yes — email support is included for setup questions and bug
-            reports. Use the contact details below.
+            For setup questions or bug reports, use the
+            <a href="#contact">contact details</a> below.
           </p>
         </details>
       </div>
@@ -1001,75 +818,43 @@ brew install commit-whisper</code></pre>
           alongside a full-time job. Products are designed, built, and
           supported personally.
         </p>
-        <p>
-          <strong style="color: var(--text);">What is sold:</strong> Small,
-          self-contained software products. Some are downloadable command-line
-          tools (such as Brain Break and Commit Whisper), some are desktop apps
-          (such as Moodito), and others are lightweight web applications (such
-          as Auto Garage).
-        </p>
-        <p>
-          <strong style="color: var(--text);">Who they are for:</strong>
-          Individuals and small businesses that want focused, affordable
-          software that does one job well — without the complexity or
-          recurring cost of larger platforms. Each product targets a specific
-          audience, described on its own listing.
-        </p>
-        <p>
-          <strong style="color: var(--text);">How they are made and licensed:</strong>
-          Each product is developed in-house. Buyers receive a non-transferable
-          license to use the software for the intended scope (single user for
-          personal tools, single small business for business tools). Source
-          code of paid products stays under the developer's ownership.
-          PicoLoco is the exception: its source code is publicly available
-          under the MIT license.
-        </p>
-        <p>
-          <strong style="color: var(--text);">Billing model:</strong> All
-          current paid products are one-time purchases; PicoLoco is free. No subscriptions are
-          offered today. If a subscription product is ever introduced, it will
-          be clearly listed on this page with its own pricing.
-        </p>
-      </div>
-    </section>
 
-    <section id="contact">
-      <div class="container">
-        <h2>Contact</h2>
-        <p class="lede">
-          For sales questions or support, please use the channels below.
-        </p>
-        <div class="contact-grid">
-          <div class="contact-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            </span>
-            <div class="text">
-              <div class="value"><a href="mailto:georgiosnikitas@gmail.com">georgiosnikitas@gmail.com</a></div>
+        <div id="contact">
+          <p class="lede">
+            For setup questions, bug reports, or feedback, use the channels below.
+          </p>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </span>
+              <div class="text">
+                <div class="value"><a href="mailto:georgiosnikitas@gmail.com">georgiosnikitas@gmail.com</a></div>
+              </div>
             </div>
-          </div>
-          <div class="contact-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
-            </span>
-            <div class="text">
-              <div class="value"><a href="https://www.linkedin.com/in/gnikitas/" target="_blank" rel="noopener">linkedin.com/in/gnikitas</a></div>
+            <div class="contact-card">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+              </span>
+              <div class="text">
+                <div class="value"><a href="https://www.linkedin.com/in/gnikitas/" target="_blank" rel="noopener">linkedin.com/in/gnikitas</a></div>
+              </div>
             </div>
-          </div>
-          <div class="contact-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.97 3.22 9.18 7.69 10.67.56.1.77-.24.77-.54 0-.27-.01-1.16-.02-2.1-3.13.68-3.79-1.34-3.79-1.34-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16.9-.25 1.87-.38 2.83-.38.96 0 1.93.13 2.83.38 2.16-1.46 3.11-1.16 3.11-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.28-5.16 5.56.4.34.76 1.02.76 2.06 0 1.49-.01 2.69-.01 3.05 0 .3.2.65.78.54 4.46-1.49 7.68-5.7 7.68-10.67C23.25 5.48 18.27.5 12 .5Z"/></svg>
-            </span>
-            <div class="text">
-              <div class="value"><a href="https://github.com/georgiosnikitas" target="_blank" rel="noopener">github.com/georgiosnikitas</a></div>
+            <div class="contact-card">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.97 3.22 9.18 7.69 10.67.56.1.77-.24.77-.54 0-.27-.01-1.16-.02-2.1-3.13.68-3.79-1.34-3.79-1.34-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16.9-.25 1.87-.38 2.83-.38.96 0 1.93.13 2.83.38 2.16-1.46 3.11-1.16 3.11-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.28-5.16 5.56.4.34.76 1.02.76 2.06 0 1.49-.01 2.69-.01 3.05 0 .3.2.65.78.54 4.46-1.49 7.68-5.7 7.68-10.67C23.25 5.48 18.27.5 12 .5Z"/></svg>
+              </span>
+              <div class="text">
+                <div class="value"><a href="https://github.com/georgiosnikitas" target="_blank" rel="noopener">github.com/georgiosnikitas</a></div>
+              </div>
             </div>
-          </div>
-          <div class="contact-card">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0Zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.327-1.04 1.59a3.42 3.42 0 0 1 .045.55c0 2.797-3.254 5.07-7.27 5.07-4.017 0-7.27-2.273-7.27-5.07 0-.188.016-.374.046-.556-.6-.265-1.02-.875-1.02-1.585 0-.968.786-1.754 1.754-1.754.477 0 .9.182 1.207.49 1.207-.86 2.879-1.424 4.726-1.487l.899-4.211a.342.342 0 0 1 .405-.262l2.93.622a1.25 1.25 0 0 1 1.123-.703Zm-7.31 7.396c-.694 0-1.265.572-1.265 1.265 0 .695.571 1.266 1.265 1.266.696 0 1.266-.571 1.266-1.266 0-.693-.57-1.265-1.266-1.265Zm4.583 0c-.694 0-1.266.572-1.266 1.265 0 .695.572 1.266 1.266 1.266.696 0 1.265-.571 1.265-1.266 0-.693-.57-1.265-1.265-1.265Zm-.473 4.99a.327.327 0 0 0-.231.094c-.584.585-1.704.633-2.029.633-.328 0-1.447-.048-2.03-.633a.326.326 0 0 0-.463.463c.92.92 2.405.992 2.493.996h.002c.087-.004 1.572-.075 2.492-.996a.327.327 0 0 0-.234-.557Z"/></svg>
-            </span>
-            <div class="text">
-              <div class="value"><a href="https://www.reddit.com/user/georgiosnikitas/" target="_blank" rel="noopener">reddit.com/user/georgiosnikitas</a></div>
+            <div class="contact-card">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0Zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.327-1.04 1.59a3.42 3.42 0 0 1 .045.55c0 2.797-3.254 5.07-7.27 5.07-4.017 0-7.27-2.273-7.27-5.07 0-.188.016-.374.046-.556-.6-.265-1.02-.875-1.02-1.585 0-.968.786-1.754 1.754-1.754.477 0 .9.182 1.207.49 1.207-.86 2.879-1.424 4.726-1.487l.899-4.211a.342.342 0 0 1 .405-.262l2.93.622a1.25 1.25 0 0 1 1.123-.703Zm-7.31 7.396c-.694 0-1.265.572-1.265 1.265 0 .695.571 1.266 1.265 1.266.696 0 1.266-.571 1.266-1.266 0-.693-.57-1.265-1.266-1.265Zm4.583 0c-.694 0-1.266.572-1.266 1.265 0 .695.572 1.266 1.266 1.266.696 0 1.265-.571 1.265-1.266 0-.693-.57-1.265-1.265-1.265Zm-.473 4.99a.327.327 0 0 0-.231.094c-.584.585-1.704.633-2.029.633-.328 0-1.447-.048-2.03-.633a.326.326 0 0 0-.463.463c.92.92 2.405.992 2.493.996h.002c.087-.004 1.572-.075 2.492-.996a.327.327 0 0 0-.234-.557Z"/></svg>
+              </span>
+              <div class="text">
+                <div class="value"><a href="https://www.reddit.com/user/georgiosnikitas/" target="_blank" rel="noopener">reddit.com/user/georgiosnikitas</a></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1082,7 +867,6 @@ brew install commit-whisper</code></pre>
       <div style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;">
         <a href="terms.html" style="color:var(--muted);font-size:13px;">Terms &amp; Conditions</a>
         <a href="privacy-policy.html" style="color:var(--muted);font-size:13px;">Privacy Policy</a>
-        <a href="refund-policy.html" style="color:var(--muted);font-size:13px;">Refund Policy</a>
       </div>
       © <span id="y"></span> Georgios Nikitas. All rights reserved.
     </div>
@@ -1106,6 +890,5 @@ brew install commit-whisper</code></pre>
     });
     document.getElementById('y').textContent = new Date().getFullYear();
   </script>
-  <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
 </body>
 </html>

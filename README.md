@@ -4,19 +4,19 @@ The [Georgios Nikitas software studio website](https://georgiosnikitas.github.io
 
 ## Products
 
-- **Brain Break** — AI-powered terminal quiz app with progress tracking.
-- **Moodito** — macOS menu bar app that uses your webcam to show your current expression as an emoji, with detection running on-device.
-- **PicoLoco** — Spotify remote firmware for the Raspberry Pi Pico 2 W ([free and open source under the MIT license](https://github.com/georgiosnikitas/picoloco)).
-- **Commit Whisper** — Git history analysis CLI with optional AI-generated reports, available with Single and Unlimited licenses.
-- **Auto Garage** — Installable web app for managing customers, vehicles, and service visits at an auto repair garage. It runs in the browser without a backend.
+- **[Brain Break](https://github.com/georgiosnikitas/brain-break)** — AI-powered terminal quiz app with progress tracking.
+- **[Moodito](https://github.com/georgiosnikitas/moodito)** — macOS menu bar app that uses your webcam to show your current expression as an emoji, with detection running on-device.
+- **[PicoLoco](https://github.com/georgiosnikitas/picoloco)** — Spotify remote firmware for the Raspberry Pi Pico 2 W, with project code under the MIT License.
+- **[Commit Whisper](https://github.com/georgiosnikitas/commit-whisper)** — Git history analysis CLI with optional AI-generated reports.
+- **[Auto Garage](https://github.com/georgiosnikitas/auto-garage)** — Installable web app for managing customers, vehicles, and service visits at an auto repair garage. It runs in the browser without a backend.
 
-Paid licenses are one-time purchases. See the [site's pricing section](https://georgiosnikitas.github.io/#pricing) for current prices and license details.
+If you find these projects useful, you can support development through [Buy Me a Coffee](https://buymeacoffee.com/georgiosnikitas).
 
 ## Structure
 
-- [`index.html`](./index.html) — Landing page with product details, pricing, demos, FAQs, and contact information.
+- [`index.html`](./index.html) — Landing page with a Buy Me a Coffee section, product details, GitHub links, demos, FAQs, and contact information.
 - [`commit-whisper-sample-report.html`](./commit-whisper-sample-report.html) — Downloadable example of a Commit Whisper report.
-- [`terms.html`](./terms.html), [`privacy-policy.html`](./privacy-policy.html), and [`refund-policy.html`](./refund-policy.html) — Site policies.
+- [`terms.html`](./terms.html) and [`privacy-policy.html`](./privacy-policy.html) — Site policies.
 - Demo media includes videos for Brain Break and Auto Garage, the Moodito icon, and the PicoLoco console screenshot and board photo.
 
 ## Hosting
