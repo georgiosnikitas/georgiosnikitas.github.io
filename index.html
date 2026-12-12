@@ -311,9 +311,10 @@
           A focused lineup of products I design, build, and maintain myself —
           some ready to use today, others actively taking shape. Available
           releases are crafted with care for performance, privacy, and a clean
-          user experience, and offered as one-time purchases: pay once and keep
-          using the product under your license, with no subscriptions, hidden
-          fees, or recurring charges.
+          user experience. Paid products are offered as one-time purchases: pay
+          once and keep using the product under your license, with no
+          subscriptions, hidden fees, or recurring charges. PicoLoco is free
+          and open source under the MIT license.
         </p>
 
         <div class="grid">
@@ -339,22 +340,23 @@
           </article>
 
           <article class="card">
-            <span class="tag">Mobile app · Coming soon</span>
-            <h3>Brain Break Mobile</h3>
-            <div class="price">€ - <small>EUR · one-time</small></div>
+            <span class="tag">Pico 2 W firmware · Free &amp; open source</span>
+            <h3>PicoLoco</h3>
+            <div class="price">Free <small>MIT · open source</small></div>
             <p style="color: var(--muted); margin: 6px 0 0;">
-              The core AI-powered quiz experience from Brain Break, reimagined
-              for iOS and Android. Sold as a separate product.
+              Turns a bare Raspberry Pi Pico 2 W into a Spotify remote for your
+              home network — a polished browser console anyone on the LAN can
+              use, with no app to install and no login.
             </p>
             <ul>
-              <li>Core quiz workflow from the CLI version</li>
-              <li>Native mobile UI designed for phones</li>
-              <li>Single-user personal license, updates included for the purchased major version</li>
+              <li>Now playing with cover art, play/pause, skip, volume, and Spotify Connect device transfer</li>
+              <li>Runs entirely on the Pico — no extra computer and no cloud relay</li>
+              <li>Project code under the MIT License; source-only releases on GitHub</li>
             </ul>
             <div class="actions">
-              <span class="btn primary disabled" aria-disabled="true" title="Not yet available — coming soon">Buy a license</span>
-              <a class="btn" href="#brain-break-mobile-details">Learn more</a>
-              <a class="btn" href="#demos">View mockups</a>
+              <a class="btn primary" href="https://github.com/georgiosnikitas/picoloco" target="_blank" rel="noopener">View on GitHub</a>
+              <a class="btn" href="#picoloco-details">Learn more</a>
+              <a class="btn" href="#demos">View photos</a>
             </div>
           </article>
 
@@ -530,56 +532,64 @@ brew install brain-break</code></pre>
             </details>
           </article>
 
-          <article class="card" id="brain-break-mobile-details">
-            <span class="tag">Brain Break Mobile · iOS &amp; Android · Coming soon</span>
-            <h3>Brain Break Mobile</h3>
+          <article class="card" id="picoloco-details">
+            <span class="tag">PicoLoco · Spotify remote on a Raspberry Pi Pico 2 W</span>
+            <h3>PicoLoco</h3>
             <p style="color: var(--muted); margin: 6px 0 12px;">
-              Brain Break Mobile is the native mobile companion to the Brain
-              Break CLI — the core AI-powered quiz experience, reimagined for
-              phones. Define quiz domains, answer AI-generated questions, and
-              track your progress on the go. Sold as a separate product from the
-              CLI version.
+              PicoLoco turns a bare Raspberry Pi Pico 2 W into a Spotify remote
+              for your home network. The Pico joins your Wi-Fi, talks to the
+              Spotify Web API over verified TLS, and serves a polished browser
+              console at <code>http://picoloco.local/</code>: anyone on the LAN
+              can see what is playing, skip, pause, change the volume, and move
+              playback to another Spotify Connect device — from a phone or a
+              computer, with no app to install and no login. A hobby project
+              about fitting a rich, honest console into 520 KB of RAM and 4 MB
+              of flash.
             </p>
+            <p style="color: var(--text); margin: 12px 0 6px;"><strong>⚙️ Quick start</strong></p>
+            <p style="color: var(--muted); margin: 0 0 6px;">🔑 Provision Wi-Fi and Spotify credentials</p>
+<pre><code>python3 tools/auth_helper.py</code></pre>
+            <p style="color: var(--muted); margin: 0 0 6px;">⚡ Build and flash the Pico over USB</p>
+<pre><code>python3 tools/flash.py</code></pre>
             <p style="color: var(--muted); margin: 0 0 12px;">
-              🚧 Currently in development. High-fidelity mockups are available
-              in the <a href="#demos">demos section</a> and as a
-              <a href="brain-break-mobile-mockups.html" target="_blank" rel="noopener">standalone preview</a>.
+              Then open <code>http://picoloco.local/</code> from any browser on
+              the same network. Full instructions are in the
+              <a href="https://github.com/georgiosnikitas/picoloco" target="_blank" rel="noopener">GitHub repository</a>.
             </p>
-            <details class="card-accordion" name="bbm-sections">
+            <details class="card-accordion" name="pl-sections">
             <summary>✨ Features</summary>
-            <p style="color: var(--muted); margin: 0 0 6px;">
-              The planned mobile app adapts the core quiz, progress tracking,
-              and coaching experience from the CLI to a touch-first interface.
-              Some provider options and platform-specific features may differ
-              at release.
-            </p>
+            <ul>
+              <li><strong>Now playing</strong> — cover art (or a generated cover), progress, and status</li>
+              <li><strong>Playback controls</strong> — play/pause, previous, next, volume, and mute, by mouse, touch, or keyboard</li>
+              <li><strong>Spotify Connect</strong> — device list and playback transfer</li>
+              <li><strong>Themes</strong> — Catppuccin Macchiato and Latte, responsive from 320 px to desktop</li>
+              <li><strong>Resilience</strong> — diagnostics drawer, a Simulator mode, and automatic recovery from Wi-Fi, Spotify, and rate-limit failures</li>
+              <li><strong>No false success</strong> — a command is shown as done only once Spotify's own state confirms it</li>
+              <li><strong>Lean stack</strong> — firmware in C++20 on the Pico SDK with Mongoose for networking, TLS, and HTTP; the console is plain HTML, CSS, and JavaScript packed into the firmware</li>
+            </ul>
             </details>
-            <details class="card-accordion" name="bbm-sections">
+            <details class="card-accordion" name="pl-sections">
             <summary>📋 Requirements</summary>
             <ul>
-              <li>iOS 16+ or Android 10+</li>
-              <li>An AI provider configured in-app. Planned provider options include:
-                <ul>
-                  <li><strong>Anthropic</strong>, <strong>OpenAI</strong>, <strong>Google Gemini</strong> — API key entered in Settings</li>
-                  <li><strong>OpenAI-compatible API</strong> — any endpoint exposing an OpenAI-compatible chat completions API (e.g. Azure OpenAI, Groq, Together AI, Mistral, Perplexity, DeepSeek, LM Studio, vLLM)</li>
-                </ul>
-              </li>
+              <li>A Raspberry Pi Pico 2 W and a USB cable</li>
+              <li>A Spotify Premium account and a free Spotify developer app</li>
+              <li>The Pico toolchain, installed by the Raspberry Pi Pico VS Code extension (Pico SDK 2.3.1)</li>
+              <li>Python 3.9 or later; Node.js 18 or later for the console's tests</li>
             </ul>
             </details>
-            <details class="card-accordion" name="bbm-sections">
+            <details class="card-accordion" name="pl-sections">
             <summary>🚀 Platform &amp; delivery</summary>
             <ul>
-              <li>Native iOS and Android apps</li>
-              <li>Distributed via the App Store and Google Play once released</li>
-              <li>Updates included for the purchased major version</li>
+              <li>Firmware for the Raspberry Pi Pico 2 W; the console works in any modern browser on your LAN</li>
+              <li>Source-only releases on GitHub — you build and flash the firmware yourself</li>
+              <li>Free of charge; no license key or activation required</li>
             </ul>
             </details>
-            <details class="card-accordion" name="bbm-sections">
+            <details class="card-accordion" name="pl-sections">
             <summary>📜 License</summary>
             <ul>
-              <li>Single-user, personal-use license</li>
-              <li>Sold separately from the Brain Break</li>
-              <li>AI provider usage and any associated API costs are the buyer's responsibility</li>
+              <li>PicoLoco's own code is under the MIT License</li>
+              <li>Firmware binaries link Mongoose under GPLv2 and are therefore GPLv2-encumbered; see the repository's license notes</li>
             </ul>
             </details>
           </article>
@@ -792,7 +802,7 @@ brew install --cask moodito</code></pre>
       <div class="container">
         <h2>Pricing</h2>
         <p class="lede" style="max-width: none;">
-          Available products are sold as one-time purchases. There are no recurring subscription fees. Planned prices for unreleased products are shown for reference. Prices are in EUR and shown excluding VAT. Lemon Squeezy will calculate and add any applicable VAT or sales tax at checkout based on your location.
+          Available paid products are sold as one-time purchases. There are no recurring subscription fees. PicoLoco is free and open source. Planned prices for unreleased products are shown for reference. Prices are in EUR and shown excluding VAT. Lemon Squeezy will calculate and add any applicable VAT or sales tax at checkout based on your location.
         </p>
 
         <div class="pricing-wrap">
@@ -815,11 +825,11 @@ brew install --cask moodito</code></pre>
               <td data-label="Price">€10.00</td>
             </tr>
             <tr>
-              <td data-label="Product">Brain Break Mobile <small style="color: var(--muted);">(coming soon)</small></td>
-              <td data-label="Type">Mobile app (iOS &amp; Android)</td>
-              <td data-label="License">Single user, personal use</td>
-              <td data-label="Billing">One-time</td>
-              <td data-label="Price">€ -</td>
+              <td data-label="Product">PicoLoco</td>
+              <td data-label="Type">Pico 2 W firmware</td>
+              <td data-label="License">MIT (open source)</td>
+              <td data-label="Billing">—</td>
+              <td data-label="Price">Free</td>
             </tr>
             <tr>
               <td data-label="Product">Commit Whisper Single</td>
@@ -877,7 +887,7 @@ brew install --cask moodito</code></pre>
       <div class="container">
         <h2>Demos</h2>
         <p class="lede">
-          Watch product demos and browse mobile mockups.
+          Watch product demos and browse screenshots and sample reports.
         </p>
 
         <div class="grid">
@@ -892,13 +902,14 @@ brew install --cask moodito</code></pre>
           </div>
 
           <div class="card">
-            <h3>Brain Break Mobile</h3>
+            <h3>PicoLoco</h3>
             <div class="video-wrap">
-              <a href="brain-break-mobile-mockups.html" target="_blank" rel="noopener" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0e1117,#1a1c2e);">
-                <span style="font-size:48px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));">📱</span>
-              </a>
+              <div style="position:absolute;inset:0;display:flex;gap:2px;background:#0e1117;">
+                <a href="raspberry-pi-pico-2-w.jpg" target="_blank" rel="noopener" style="flex:1;background:url('raspberry-pi-pico-2-w.jpg') center/contain no-repeat;" aria-label="Raspberry Pi Pico 2 W board running PicoLoco"></a>
+                <a href="picoloco.jpeg" target="_blank" rel="noopener" style="flex:1;background:url('picoloco.jpeg') center/contain no-repeat;" aria-label="PicoLoco console screenshot"></a>
+              </div>
             </div>
-            <a class="btn" href="brain-break-mobile-mockups.html" download="brain-break-mobile-mockups.html" type="text/html" style="margin-top:12px;justify-content:center;">⬇ Download mockups (.html)</a>
+            <a class="btn" href="https://github.com/georgiosnikitas/picoloco" target="_blank" rel="noopener" style="margin-top:12px;justify-content:center;">↗ View on GitHub</a>
           </div>
 
           <div class="card">
@@ -944,19 +955,21 @@ brew install --cask moodito</code></pre>
             email. Each product has its own delivery channel — Brain Break
             and Commit Whisper are installed from npm or Homebrew, Auto
             Garage runs in your browser (or can be self-hosted), Moodito is
-            downloaded as a standalone macOS menu bar app, and Brain Break
-            Mobile (when released) will be installed from the App Store or Google
-            Play.
+            downloaded as a standalone macOS menu bar app.
             All of them then use the same activation flow: open the app, paste
             your license key into the activation screen, and the product
-            unlocks.
+            unlocks. PicoLoco is free and open source — build and flash it
+            from the
+            <a href="https://github.com/georgiosnikitas/picoloco" target="_blank" rel="noopener">GitHub repository</a>;
+            no license key is needed.
           </p>
         </details>
         <details>
           <summary>Are there refunds?</summary>
           <p>
-            All products offer a free demo so you can evaluate them before
-            buying. Because of this, refunds are limited to critical
+            All paid products offer a free demo so you can evaluate them
+            before buying (PicoLoco is free, so there is nothing to refund).
+            Because of this, refunds are limited to critical
             defects and billing errors. See the full
             <a href="refund-policy.html">Refund Policy</a> for details.
           </p>
@@ -1001,11 +1014,13 @@ brew install --cask moodito</code></pre>
           Each product is developed in-house. Buyers receive a non-transferable
           license to use the software for the intended scope (single user for
           personal tools, single small business for business tools). Source
-          code stays under the developer's ownership.
+          code of paid products stays under the developer's ownership.
+          PicoLoco is the exception: its source code is publicly available
+          under the MIT license.
         </p>
         <p>
           <strong style="color: var(--text);">Billing model:</strong> All
-          current products are one-time purchases. No subscriptions are
+          current paid products are one-time purchases; PicoLoco is free. No subscriptions are
           offered today. If a subscription product is ever introduced, it will
           be clearly listed on this page with its own pricing.
         </p>

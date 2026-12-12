@@ -5,13 +5,13 @@ Personal software studio website for Georgios Nikitas — an indie software make
 ## Products
 
 - **Brain Break** — AI-powered terminal quiz app (CLI, one-time purchase)
-- **Brain Break Mobile** — Mobile version of Brain Break for iOS & Android (coming soon)
+- **PicoLoco** — Spotify remote firmware for the Raspberry Pi Pico 2 W ([free & open source](https://github.com/georgiosnikitas/picoloco))
 - **Auto Garage** — Self-contained web app for managing an auto repair garage (PWA, one-time license)
 
 ## Structure
 
 - `index.html` — Main landing page with product listings, pricing, demos, FAQ, and contact info
-- `brain-break-mobile-mockups.html` — Mobile mockup designs for Brain Break Mobile
+- `picoloco.jpeg` — PicoLoco console screenshot used in the demos section
 
 ## Hosting
 
