@@ -368,6 +368,25 @@
           </article>
 
           <article class="card">
+            <span class="tag">Tufty 2350 app</span>
+            <h3>Tuftcast</h3>
+            <p style="color: var(--muted); margin: 6px 0 0;">
+              A weather station for the Pimoroni Badgeware Tufty 2350, with
+              animated forecasts and weather information at a glance.
+            </p>
+            <ul>
+              <li>Six weather pages and 29 selectable views, including a seven-day forecast</li>
+              <li>Approximate IP location or selectable places, powered by Open-Meteo</li>
+              <li>No API keys or accounts; the last forecast stays available offline</li>
+            </ul>
+            <div class="actions">
+              <a class="btn primary" href="https://github.com/georgiosnikitas/tuftcast" target="_blank" rel="noopener">View on GitHub</a>
+              <a class="btn" href="#tuftcast-details">Learn more</a>
+              <a class="btn" href="#tuftcast-demo">View photos</a>
+            </div>
+          </article>
+
+          <article class="card">
             <span class="tag">CLI application</span>
             <h3>Commit Whisper</h3>
             <p style="color: var(--muted); margin: 6px 0 0;">
@@ -591,6 +610,52 @@ brew install --cask moodito</code></pre>
             </details>
           </article>
 
+          <article class="card" id="tuftcast-details">
+            <span class="tag">Tuftcast · Weather station on the Pimoroni Tufty 2350</span>
+            <h3>Tuftcast</h3>
+            <p style="color: var(--muted); margin: 6px 0 12px;">
+              Tuftcast brings current conditions and forecasts to the Pimoroni
+              Badgeware Tufty 2350. It uses approximate IP geolocation or your
+              configured places to fetch weather from Open-Meteo, with animated
+              backgrounds that reflect the weather and time of day.
+            </p>
+            <p style="color: var(--text); margin: 12px 0 6px;"><strong>⚙️ Quick start</strong></p>
+            <p style="color: var(--muted); margin: 0 0 12px;">
+              Set up Wi-Fi in <code>secrets.py</code>, download
+              <code>tuftcast.zip</code> from
+              <a href="https://github.com/georgiosnikitas/tuftcast/releases" target="_blank" rel="noopener">GitHub Releases</a>,
+              and copy the extracted <code>tuftcast/</code> folder into the
+              badge's <code>apps/</code> folder. Eject, restart, and select
+              tuftcast from the menu. See the
+              <a href="https://github.com/georgiosnikitas/tuftcast" target="_blank" rel="noopener">GitHub repository</a>
+              for full instructions.
+            </p>
+            <details class="card-accordion" name="tc-sections">
+            <summary>✨ Features</summary>
+            <ul>
+              <li><strong>Forecasts</strong> — six pages and 29 selectable views for current conditions, hourly and seven-day forecasts, details, sun and moon, and location</li>
+              <li><strong>Animated weather</strong> — backgrounds for sun, clouds, rain, snow, storms, fog, day, and night</li>
+              <li><strong>Places and units</strong> — cycle through approximate IP location and configured places; switch between metric and imperial units</li>
+              <li><strong>Offline viewing</strong> — the last forecast is saved and remains visible when a refresh fails</li>
+              <li><strong>No API keys or accounts</strong> — weather is provided by Open-Meteo</li>
+            </ul>
+            </details>
+            <details class="card-accordion" name="tc-sections">
+            <summary>📋 Requirements</summary>
+            <ul>
+              <li>A Pimoroni Badgeware Tufty 2350 with Badgeware firmware v3.0.0 or newer</li>
+              <li>A 2.4 GHz Wi-Fi network and internet access to update weather data</li>
+            </ul>
+            </details>
+            <details class="card-accordion" name="tc-sections">
+            <summary>🚀 Platform &amp; delivery</summary>
+            <ul>
+              <li>MicroPython app installed on the badge from a GitHub release</li>
+              <li>Open source under the MIT License</li>
+            </ul>
+            </details>
+          </article>
+
           <article class="card" id="commit-whisper-details">
             <span class="tag">Commit Whisper · Deterministic git history analysis</span>
             <h3>Commit Whisper</h3>
@@ -754,6 +819,17 @@ brew install commit-whisper</code></pre>
             <a class="btn" href="https://github.com/georgiosnikitas/picoloco" target="_blank" rel="noopener" style="margin-top:12px;justify-content:center;">↗ View on GitHub</a>
           </div>
 
+          <div class="card" id="tuftcast-demo">
+            <h3>Tuftcast</h3>
+            <div class="video-wrap">
+              <div style="position:absolute;inset:0;display:flex;gap:2px;background:#0a0a0a;">
+                <a href="tuftcast-badge.jpg" target="_blank" rel="noopener" style="flex:1;background:url('tuftcast-badge.jpg') center/contain no-repeat;" aria-label="Pimoroni Badgeware Tufty 2350"></a>
+                <a href="tuftcast-overview.png" target="_blank" rel="noopener" style="flex:1;background:url('tuftcast-overview.png') center/contain no-repeat;" aria-label="Tuftcast weather screen overview, rendered with sample data"></a>
+              </div>
+            </div>
+            <a class="btn" href="https://github.com/georgiosnikitas/tuftcast" target="_blank" rel="noopener" style="margin-top:12px;justify-content:center;">↗ View on GitHub</a>
+          </div>
+
           <div class="card">
             <h3>Commit Whisper</h3>
             <div class="video-wrap">
@@ -786,7 +862,8 @@ brew install commit-whisper</code></pre>
             Install Brain Break and Commit Whisper from npm or Homebrew, or
             install Moodito with Homebrew on macOS. Open Auto Garage in your
             browser or host it yourself. To use PicoLoco, build and flash the
-            firmware. Each <a href="#products">product card</a> links to its
+            firmware; install Tuftcast on a compatible Tufty 2350 badge.
+            Each <a href="#products">product card</a> links to its
             GitHub repository for current instructions and requirements.
           </p>
         </details>
