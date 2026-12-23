@@ -260,8 +260,7 @@
             </a>
           </li>
           <li><a href="#products">Products</a></li>
-          <li><a href="#product-details">Details</a></li>
-          <li><a href="#demos">Demos</a></li>
+          <li><a href="#showcase">Showcase</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#about">About</a></li>
         </ul>
@@ -320,9 +319,7 @@
             </ul>
             <div class="actions">
               <a class="btn primary" href="https://github.com/georgiosnikitas/brain-break" target="_blank" rel="noopener">View on GitHub</a>
-              <a class="btn" href="#brain-break-details">Learn more</a>
-              <a class="btn" href="#demos">Watch demo</a>
-              <button class="btn" onclick="navigator.clipboard.writeText('npm install -g brain-break').then(()=>{this.textContent='Copied! Paste in your terminal';setTimeout(()=>{this.textContent='📋 Install'},2000)})">📋 Install</button>
+              <a class="btn" href="#showcase">Watch demo</a>
             </div>
           </article>
 
@@ -341,9 +338,7 @@
             </ul>
             <div class="actions">
               <a class="btn primary" href="https://github.com/georgiosnikitas/moodito" target="_blank" rel="noopener">View on GitHub</a>
-              <a class="btn" href="#moodito-details">Learn more</a>
-              <a class="btn" href="#demos">Watch demo</a>
-              <button class="btn" onclick="navigator.clipboard.writeText('brew trust georgiosnikitas/moodito\nbrew tap georgiosnikitas/moodito\nbrew install --cask moodito').then(()=>{this.textContent='Copied! Paste in your terminal';setTimeout(()=>{this.textContent='📋 Install'},2000)})">📋 Install</button>
+              <a class="btn" href="#showcase">Watch demo</a>
             </div>
           </article>
 
@@ -362,8 +357,7 @@
             </ul>
             <div class="actions">
               <a class="btn primary" href="https://github.com/georgiosnikitas/picoloco" target="_blank" rel="noopener">View on GitHub</a>
-              <a class="btn" href="#picoloco-details">Learn more</a>
-              <a class="btn" href="#demos">View photos</a>
+              <a class="btn" href="#showcase">View photos</a>
             </div>
           </article>
 
@@ -381,7 +375,6 @@
             </ul>
             <div class="actions">
               <a class="btn primary" href="https://github.com/georgiosnikitas/tuftcast" target="_blank" rel="noopener">View on GitHub</a>
-              <a class="btn" href="#tuftcast-details">Learn more</a>
               <a class="btn" href="#tuftcast-demo">View photos</a>
             </div>
           </article>
@@ -401,7 +394,6 @@
             </ul>
             <div class="actions">
               <a class="btn primary" href="https://github.com/georgiosnikitas/tuftgit" target="_blank" rel="noopener">View on GitHub</a>
-              <a class="btn" href="#tuftgit-details">Learn more</a>
               <a class="btn" href="#tuftgit-demo">View photo</a>
             </div>
           </article>
@@ -422,9 +414,7 @@
             </ul>
             <div class="actions">
               <a class="btn primary" href="https://github.com/georgiosnikitas/commit-whisper" target="_blank" rel="noopener">View on GitHub</a>
-              <a class="btn" href="#commit-whisper-details">Learn more</a>
-              <a class="btn" href="#demos">Watch demo</a>
-              <button class="btn" onclick="navigator.clipboard.writeText('npm install -g commit-whisper').then(()=>{this.textContent='Copied! Paste in your terminal';setTimeout(()=>{this.textContent='📋 Install'},2000)})">📋 Install</button>
+              <a class="btn" href="#showcase">Watch demo</a>
             </div>
           </article>
 
@@ -442,420 +432,16 @@
             </ul>
             <div class="actions">
               <a class="btn primary" href="https://github.com/georgiosnikitas/auto-garage" target="_blank" rel="noopener">View on GitHub</a>
-              <a class="btn" href="#auto-garage-details">Learn more</a>
-              <a class="btn" href="#demos">Watch demo</a>
-              <a class="btn" href="https://auto-garage.georgiosnikitas.workers.dev" target="_blank" rel="noopener">🚀 Open app</a>
+              <a class="btn" href="#showcase">Watch demo</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="product-details">
+    <section id="showcase">
       <div class="container">
-        <h2>Details</h2>
-        <p class="lede" style="max-width: none;">
-          Features, supported platforms, and instructions for getting started.
-        </p>
-
-        <div class="grid" style="grid-template-columns: 1fr;">
-          <article class="card" id="brain-break-details">
-            <span class="tag">Brain Break · AI-powered CLI quiz app</span>
-            <h3>Brain Break</h3>
-            <p style="color: var(--muted); margin: 6px 0 12px;">
-              Brain Break is an AI-powered terminal quiz app built with TypeScript.
-              Define quiz domains, answer AI-generated questions, and review your
-              score progression and history — all from a CLI interface. Choose
-              from multiple AI providers including OpenAI, Anthropic, Google
-              Gemini, GitHub Copilot, Ollama for local models, or any
-              OpenAI-compatible endpoint.
-            </p>
-            <p style="color: var(--text); margin: 12px 0 6px;"><strong>⚙️ Installation</strong></p>
-            <p style="color: var(--muted); margin: 0 0 6px;">📦 From npm</p>
-<pre><code>npm install -g brain-break</code></pre>
-            <p style="color: var(--muted); margin: 0 0 6px;">🍺 Homebrew (macOS)</p>
-<pre><code>brew trust georgiosnikitas/brain-break
-brew tap georgiosnikitas/brain-break
-brew install brain-break</code></pre>
-            <details class="card-accordion" name="bb-sections">
-            <summary>✨ Features</summary>
-            <ul>
-              <li><strong>Multiple AI providers</strong> — OpenAI, Anthropic, Google Gemini, GitHub Copilot, Ollama (local LLMs), and any OpenAI-compatible endpoint</li>
-              <li><strong>Domain-based quiz sessions</strong> — create any topic like <em>java-programming</em>, <em>greek-mythology</em>, or <em>thai-cuisine</em></li>
-              <li><strong>AI-generated questions</strong> — multiple-choice questions with automatic deduplication</li>
-              <li><strong>Adaptive difficulty</strong> — scoring and difficulty progression based on correctness and response speed</li>
-              <li><strong>Explain answer</strong> — ask the AI to explain why the correct answer is right after any question</li>
-              <li><strong>Teach me more</strong> — drill deeper with AI-generated micro-lessons after viewing an explanation</li>
-              <li><strong>Question bookmarking</strong> — bookmark any answered question from the quiz or history for later revisiting via a dedicated bookmarks view</li>
-              <li><strong>My Coach</strong> — AI-generated coaching report per domain analyzing your question history to surface strengths, weaknesses, trajectory, and recommendations</li>
-              <li><strong>Domain sub-menu</strong> — play, challenge, history, bookmarks, stats, my coach, ASCII art, archive, and delete per domain</li>
-              <li><strong>Stats dashboard</strong> — per-domain score trend, accuracy, and return streak</li>
-              <li><strong>ASCII art milestone</strong> — unlock FIGlet ASCII art per domain</li>
-              <li><strong>Configurable language and tone</strong> — language selection for questions and explanations, plus seven tone options including humorous, sarcastic, and pirate</li>
-              <li><strong>Dark and light themes</strong> — toggle between dark and light terminal background modes for readable colors on any terminal</li>
-              <li><strong>Settings screen</strong> — change provider, model, language, tone, my coach scope, theme, and welcome screen at any time</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="bb-sections">
-            <summary>📋 Requirements</summary>
-            <ul>
-              <li>Node.js &gt;= 22.0.0</li>
-              <li>An AI provider configured through the in-app settings:
-                <ul>
-                  <li><strong>Anthropic</strong> — <code>ANTHROPIC_API_KEY</code> environment variable</li>
-                  <li><strong>OpenAI</strong> — <code>OPENAI_API_KEY</code> environment variable</li>
-                  <li><strong>Google Gemini</strong> — <code>GOOGLE_GENERATIVE_AI_API_KEY</code> environment variable</li>
-                  <li><strong>GitHub Copilot</strong> — active Copilot subscription and authentication in the environment</li>
-                  <li><strong>Ollama</strong> — a running Ollama instance</li>
-                  <li><strong>OpenAI-compatible API</strong> — <code>OPENAI_COMPATIBLE_API_KEY</code> environment variable. Use for any service exposing an OpenAI-compatible chat completions endpoint (e.g. Azure OpenAI, Groq, Together AI, Mistral, Perplexity, DeepSeek, LM Studio, vLLM).</li>
-                </ul>
-              </li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="bb-sections">
-            <summary>🚀 Platform &amp; delivery</summary>
-            <ul>
-              <li>Cross-platform CLI — runs on macOS, Linux, and Windows wherever Node.js 22+ is available</li>
-              <li>Install from npm or Homebrew</li>
-            </ul>
-            </details>
-          </article>
-
-          <article class="card" id="moodito-details">
-            <span class="tag">Moodito · Privacy-first macOS menu bar mood mirror</span>
-            <h3>Moodito</h3>
-            <p style="color: var(--muted); margin: 6px 0 12px;">
-              Moodito is a tiny, privacy-first macOS menu bar companion that
-              reads your face through the webcam and shows how you're feeling
-              right now — as a friendly emoji and label — without ever leaving
-              your Mac. No accounts, no cloud, no frames uploaded anywhere:
-              every detection happens 100% on-device. Beyond the live emoji, it
-              quietly builds a picture of your emotional day, turns it into
-              beautiful in-menu charts, and — if you connect your favourite AI
-              provider — writes you a personalised wellbeing report. Emotion
-              recognition is powered by Google's MediaPipe Face Landmarker,
-              mapping facial blendshapes to a small set of emotions: happy, sad,
-              surprised, angry, and neutral.
-            </p>
-            <p style="color: var(--text); margin: 12px 0 6px;"><strong>⚙️ Installation</strong></p>
-            <p style="color: var(--muted); margin: 0 0 6px;">🍺 Homebrew (macOS)</p>
-<pre><code>brew trust georgiosnikitas/moodito
-brew tap georgiosnikitas/moodito
-brew install --cask moodito</code></pre>
-            <details class="card-accordion" name="md-sections">
-            <summary>✨ Features</summary>
-            <ul>
-              <li><strong>Live emotion in the menu bar</strong> — your current mood shown as an emoji + label (e.g. <code>😀 happy</code>), refreshed several times a second, with a Detected row showing the recognised emotion and its confidence</li>
-              <li><strong>Insights submenu</strong> — a rich, at-a-glance dashboard built entirely from your own on-device history: an activity chart by hour of day, a per-emotion heatmap, and a statistics table of time spent and occurrences for every state</li>
-              <li><strong>Live date range</strong> — insights cover a rolling Last 24 Hours window by default</li>
-              <li><strong>AI-powered Mood Tip</strong> — ask your configured AI provider for a detailed, personalised wellbeing report over your selected range, and Save as PDF to export a polished, branded report with a full per-emotion breakdown</li>
-              <li><strong>Bring your own AI provider</strong> — connect Anthropic, Gemini, OpenAI, any OpenAI-compatible endpoint, or local Ollama; credentials are stored locally and a built-in Test button verifies the connection</li>
-              <li><strong>Adjustable sensitivity</strong> — fine-tune detection per emotion (Low / Normal / High) so Moodito reads your face the way you want</li>
-              <li><strong>Customisable display</strong> — toggle Show Emojis and Show Labels independently, or fall back to the clean Moodito icon</li>
-              <li><strong>Pause / Resume</strong> — instantly stop processing webcam frames whenever you want privacy or a break, with a one-click camera-access helper</li>
-              <li><strong>Export &amp; erase</strong> — download your raw detection log as CSV, or erase all collected data at any time. Your data, your call</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="md-sections">
-            <summary>📋 Requirements</summary>
-            <ul>
-              <li>macOS</li>
-              <li>A webcam</li>
-              <li>The standalone <code>Moodito.app</code> bundles its own runtime — no extra setup required</li>
-              <li>Optional: an AI provider configured with your own API key for the Mood Tip wellbeing report</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="md-sections">
-            <summary>🚀 Platform &amp; delivery</summary>
-            <ul>
-              <li>macOS menu-bar-only app — small, fast, and out of your way</li>
-              <li>Install in seconds with Homebrew — <code>brew install --cask moodito</code></li>
-              <li>Everything except the optional Mood Tip stays entirely on your Mac; only the Mood Tip contacts the AI provider you explicitly configure</li>
-            </ul>
-            </details>
-          </article>
-
-          <article class="card" id="picoloco-details">
-            <span class="tag">PicoLoco · Spotify remote on a Raspberry Pi Pico 2 W</span>
-            <h3>PicoLoco</h3>
-            <p style="color: var(--muted); margin: 6px 0 12px;">
-              PicoLoco turns a bare Raspberry Pi Pico 2 W into a Spotify remote
-              for your home network. The Pico joins your Wi-Fi, talks to the
-              Spotify Web API over verified TLS, and serves a polished browser
-              console at <code>http://picoloco.local/</code>: anyone on the LAN
-              can see what is playing, skip, pause, change the volume, and move
-              playback to another Spotify Connect device — from a phone or a
-              computer, with no app to install and no login. A hobby project
-              about fitting a rich, honest console into 520 KB of RAM and 4 MB
-              of flash.
-            </p>
-            <p style="color: var(--text); margin: 12px 0 6px;"><strong>⚙️ Quick start</strong></p>
-            <p style="color: var(--muted); margin: 0 0 6px;">🔑 Provision Wi-Fi and Spotify credentials</p>
-<pre><code>python3 tools/auth_helper.py</code></pre>
-            <p style="color: var(--muted); margin: 0 0 6px;">⚡ Build and flash the Pico over USB</p>
-<pre><code>python3 tools/flash.py</code></pre>
-            <p style="color: var(--muted); margin: 0 0 12px;">
-              Then open <code>http://picoloco.local/</code> from any browser on
-              the same network. Full instructions are in the
-              <a href="https://github.com/georgiosnikitas/picoloco" target="_blank" rel="noopener">GitHub repository</a>.
-            </p>
-            <details class="card-accordion" name="pl-sections">
-            <summary>✨ Features</summary>
-            <ul>
-              <li><strong>Now playing</strong> — cover art (or a generated cover), progress, and status</li>
-              <li><strong>Playback controls</strong> — play/pause, previous, next, volume, and mute, by mouse, touch, or keyboard</li>
-              <li><strong>Spotify Connect</strong> — device list and playback transfer</li>
-              <li><strong>Themes</strong> — Catppuccin Macchiato and Latte, responsive from 320 px to desktop</li>
-              <li><strong>Resilience</strong> — diagnostics drawer, a Simulator mode, and automatic recovery from Wi-Fi, Spotify, and rate-limit failures</li>
-              <li><strong>No false success</strong> — a command is shown as done only once Spotify's own state confirms it</li>
-              <li><strong>Lean stack</strong> — firmware in C++20 on the Pico SDK with Mongoose for networking, TLS, and HTTP; the console is plain HTML, CSS, and JavaScript packed into the firmware</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="pl-sections">
-            <summary>📋 Requirements</summary>
-            <ul>
-              <li>A Raspberry Pi Pico 2 W and a USB cable</li>
-              <li>A Spotify Premium account and a free Spotify developer app</li>
-              <li>The Pico toolchain, installed by the Raspberry Pi Pico VS Code extension (Pico SDK 2.3.1)</li>
-              <li>Python 3.9 or later; Node.js 18 or later for the console's tests</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="pl-sections">
-            <summary>🚀 Platform &amp; delivery</summary>
-            <ul>
-              <li>Firmware for the Raspberry Pi Pico 2 W; the console works in any modern browser on your LAN</li>
-              <li>Source-only releases on GitHub — you build and flash the firmware yourself</li>
-              <li>Free of charge; no license key or activation required</li>
-            </ul>
-            </details>
-          </article>
-
-          <article class="card" id="tuftcast-details">
-            <span class="tag">Tuftcast · Weather station on the Pimoroni Tufty 2350</span>
-            <h3>Tuftcast</h3>
-            <p style="color: var(--muted); margin: 6px 0 12px;">
-              Tuftcast brings current conditions and forecasts to the Pimoroni
-              Badgeware Tufty 2350. It uses approximate IP geolocation or your
-              configured places to fetch weather from Open-Meteo, with animated
-              backgrounds that reflect the weather and time of day.
-            </p>
-            <p style="color: var(--text); margin: 12px 0 6px;"><strong>⚙️ Quick start</strong></p>
-            <p style="color: var(--muted); margin: 0 0 12px;">
-              Set up Wi-Fi in <code>secrets.py</code>, download
-              <code>tuftcast.zip</code> from
-              <a href="https://github.com/georgiosnikitas/tuftcast/releases" target="_blank" rel="noopener">GitHub Releases</a>,
-              and copy the extracted <code>tuftcast/</code> folder into the
-              badge's <code>apps/</code> folder. Eject, restart, and select
-              tuftcast from the menu. See the
-              <a href="https://github.com/georgiosnikitas/tuftcast" target="_blank" rel="noopener">GitHub repository</a>
-              for full instructions.
-            </p>
-            <details class="card-accordion" name="tc-sections">
-            <summary>✨ Features</summary>
-            <ul>
-              <li><strong>Forecasts</strong> — six pages and 29 selectable views for current conditions, hourly and seven-day forecasts, details, sun and moon, and location</li>
-              <li><strong>Animated weather</strong> — backgrounds for sun, clouds, rain, snow, storms, fog, day, and night</li>
-              <li><strong>Places and units</strong> — cycle through approximate IP location and configured places; switch between metric and imperial units</li>
-              <li><strong>Offline viewing</strong> — the last forecast is saved and remains visible when a refresh fails</li>
-              <li><strong>No API keys or accounts</strong> — weather is provided by Open-Meteo</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="tc-sections">
-            <summary>📋 Requirements</summary>
-            <ul>
-              <li>A Pimoroni Badgeware Tufty 2350 with Badgeware firmware v3.0.0 or newer</li>
-              <li>A 2.4 GHz Wi-Fi network and internet access to update weather data</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="tc-sections">
-            <summary>🚀 Platform &amp; delivery</summary>
-            <ul>
-              <li>MicroPython app installed on the badge from a GitHub release</li>
-              <li>Open source under the MIT License</li>
-            </ul>
-            </details>
-          </article>
-
-          <article class="card" id="tuftgit-details">
-            <span class="tag">Tuftgit · GitHub profiles on the Pimoroni Tufty 2350</span>
-            <h3>Tuftgit</h3>
-            <p style="color: var(--muted); margin: 6px 0 12px;">
-              Tuftgit lets you browse GitHub profiles on the Pimoroni Badgeware
-              Tufty 2350. It reads profiles, contribution calendars,
-              repositories, and more through GitHub's REST and GraphQL APIs.
-              The badge app is a MicroPython port of a browser simulator and
-              was checked against it screen by screen.
-            </p>
-            <p style="color: var(--text); margin: 12px 0 6px;"><strong>⚙️ Quick start</strong></p>
-            <p style="color: var(--muted); margin: 0 0 12px;">
-              Download <code>tuftgit-&lt;version&gt;.zip</code> from
-              <a href="https://github.com/georgiosnikitas/tuftgit/releases" target="_blank" rel="noopener">GitHub Releases</a>
-              and copy the extracted <code>tuftgit/</code> folder into the
-              badge's <code>apps/</code> folder. Add your Wi-Fi details and a
-              <code>GITHUB_TOKEN</code> to <code>secrets.py</code>, and list the
-              profiles to browse in <code>apps/tuftgit/profiles.json</code>.
-              Eject, and select Tuftgit from the menu. See the
-              <a href="https://github.com/georgiosnikitas/tuftgit" target="_blank" rel="noopener">GitHub repository</a>
-              for full instructions.
-            </p>
-            <details class="card-accordion" name="tg-sections">
-            <summary>✨ Features</summary>
-            <ul>
-              <li><strong>Profiles</strong> — overview with avatar, status, location, and local time; share a profile by QR code; switch between configured profiles</li>
-              <li><strong>Contributions</strong> — yearly contribution calendar with a year picker, plus recent contribution activity</li>
-              <li><strong>Repositories</strong> — browse code by branch or tag with file previews, issues, pull requests, discussions, Actions runs, projects, security alerts, and insights</li>
-              <li><strong>Projects, discussions, packages, and stars</strong> — project boards with views, columns, and cards; discussion threads with nested replies</li>
-              <li><strong>Themes</strong> — Catppuccin Macchiato and Latte</li>
-              <li><strong>Badge-aware header</strong> — Wi-Fi signal strength, battery level, and a clock in your time zone</li>
-              <li><strong>Read-only and private</strong> — the token stays on the badge and is sent only to <code>api.github.com</code>; Tuftgit never writes to GitHub</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="tg-sections">
-            <summary>📋 Requirements</summary>
-            <ul>
-              <li>A Pimoroni Badgeware Tufty 2350 with about 3.6 MB of free space</li>
-              <li>A 2.4 GHz Wi-Fi network and internet access</li>
-              <li>A classic GitHub personal access token with the <code>repo</code> (or <code>public_repo</code>), <code>read:org</code>, and <code>read:project</code> scopes</li>
-              <li>Optional: Node.js to run the browser simulator</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="tg-sections">
-            <summary>🚀 Platform &amp; delivery</summary>
-            <ul>
-              <li>MicroPython app installed on the badge from a GitHub release, with a SHA-256 checksum and build-provenance attestation</li>
-              <li>A browser simulator to preview the screens on your computer</li>
-              <li>Open source under the MIT License</li>
-            </ul>
-            </details>
-          </article>
-
-          <article class="card" id="commit-whisper-details">
-            <span class="tag">Commit Whisper · Deterministic git history analysis</span>
-            <h3>Commit Whisper</h3>
-            <p style="color: var(--muted); margin: 6px 0 12px;">
-              🕵️ I know what you did last commit. Commit Whisper
-              (<code>commit-whisper</code>) is a terminal-native CLI that
-              performs deterministic git history analysis with a grounded,
-              bring-your-own-key AI narrative. It analyzes a local or remote git
-              repository, computes a catalog of deterministic metrics — with no
-              AI — and, when an AI provider is configured, adds a grounded AI
-              narrative and coaching report. Output renders to HTML, Markdown,
-              terminal, and JSON from a single canonical Report JSON.
-            </p>
-            <p style="color: var(--text); margin: 12px 0 6px;"><strong>⚙️ Installation</strong></p>
-            <p style="color: var(--muted); margin: 0 0 6px;">📦 From npm</p>
-<pre><code>npm install -g commit-whisper</code></pre>
-            <p style="color: var(--muted); margin: 0 0 6px;">🍺 Homebrew (macOS)</p>
-<pre><code>brew trust georgiosnikitas/commit-whisper
-brew tap georgiosnikitas/commit-whisper
-brew install commit-whisper</code></pre>
-            <details class="card-accordion" name="cw-sections">
-            <summary>✨ Features</summary>
-            <ul>
-              <li><strong>Deterministic metrics (no AI)</strong> — six metric groups computed straight from git history, so the same repository always produces the same, verifiable numbers:
-                <ul>
-                  <li><strong>Group A · Cadence</strong> — commit frequency, timing, and activity rhythm over time</li>
-                  <li><strong>Group B · Contribution &amp; ownership</strong> — author contribution mix and how code ownership is distributed</li>
-                  <li><strong>Group C · Commit message quality</strong> — message length, structure, and convention signals</li>
-                  <li><strong>Group D · Branching &amp; merge structure</strong> — merge patterns and branch topology</li>
-                  <li><strong>Group E · Code churn &amp; hotspots</strong> — the files that change most often and where churn concentrates</li>
-                  <li><strong>Group F · Repository health signals</strong> — aggregate signals summarizing overall repository health</li>
-                </ul>
-              </li>
-              <li><strong>Grounded AI narrative &amp; coaching</strong> (optional, bring-your-own-key) — when an AI provider is configured, Commit Whisper layers an explanatory narrative and coaching report on top of the metrics, with safeguards that keep it anchored to the data:
-                <ul>
-                  <li><strong>Three-part narrative</strong> plus four-facet, per-metric explanations</li>
-                  <li><strong>Per-group batched generation</strong> for focused, relevant prose</li>
-                  <li><strong>Provider reachability preflight</strong> before any request is made</li>
-                  <li><strong>Deterministic grounding verification pass</strong> so every claim stays tied to the computed metrics</li>
-                  <li><strong>Confidence self-assessment</strong> with escalation when the model is unsure</li>
-                  <li><strong>Works with OpenAI, Anthropic, Gemini, Ollama, or any OpenAI-compatible endpoint</strong>, using your own API key</li>
-                </ul>
-              </li>
-              <li><strong>Multiple output formats</strong> — renders to HTML, Markdown, terminal, and JSON from a single canonical Report JSON, so every format stays consistent with the same underlying data</li>
-              <li><strong>Local &amp; remote repositories</strong> — analyze a repository on disk, or clone and analyze a remote one in a temporary workspace that is cleaned up afterward</li>
-              <li><strong>Terminal-native &amp; scriptable</strong> — a fast CLI with clear exit codes, equally suited to interactive use or automation in CI pipelines</li>
-              <li><strong>Privacy-first</strong> — the AI step is entirely optional, and your BYOK AI keys and git tokens never leave your machine</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="cw-sections">
-            <summary>📋 Requirements</summary>
-            <ul>
-              <li>Node.js &gt;= 22.0.0</li>
-              <li>npm (bundled with Node.js)</li>
-              <li>A system <code>git</code> available on <code>PATH</code></li>
-              <li>Optional: an AI provider configured with your own API key for the narrative and coaching report</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="cw-sections">
-            <summary>🚀 Platform &amp; delivery</summary>
-            <ul>
-              <li>Cross-platform CLI — runs on macOS, Linux, and Windows</li>
-              <li>Install from npm or Homebrew, or with a prebuilt self-contained binary (no Node.js required)</li>
-            </ul>
-            </details>
-          </article>
-
-          <article class="card" id="auto-garage-details">
-            <span class="tag">Auto Garage · Garage management system</span>
-            <h3>Auto Garage</h3>
-            <p style="color: var(--muted); margin: 6px 0 12px;">
-              A self-contained web application for managing an auto repair
-              garage. Track customers, vehicles, repair visits, reminders,
-              and statistics — all running entirely in the browser with no
-              backend required.
-            </p>
-            <p style="color: var(--muted); margin: 0 0 12px;">
-              🌐 Hosted app:
-              <a href="https://auto-garage.georgiosnikitas.workers.dev" target="_blank" rel="noopener">auto-garage.georgiosnikitas.workers.dev</a>
-              — deployed on Cloudflare Workers.
-            </p>
-            <details class="card-accordion" name="ag-sections">
-            <summary>✨ Features</summary>
-            <ul>
-              <li>👥 <strong>Customers</strong> — manage customer records with optional notes and 🎤 dictation.</li>
-              <li>🚗 <strong>Vehicles</strong> — track vehicles linked to customers.</li>
-              <li>🔧 <strong>Visits</strong> — log service visits and repair work with optional 🎤 speech-to-text dictation (browser-native, no external server).</li>
-              <li>📅 <strong>Appointments</strong> — schedule upcoming customer appointments.</li>
-              <li>⏰ <strong>Reminders</strong> — auto-generated reminders with configurable duration, with archive / restore.</li>
-              <li>📊 <strong>Statistics</strong> — aggregated insights with year and month filters: totals, vehicles by make/model, and per-vehicle revenue.</li>
-              <li>💾 <strong>Local storage</strong> — data persists in browser <code>localStorage</code>; no server needed (see Storage limits).</li>
-              <li>📱 <strong>Responsive design</strong> — adapts to desktop, tablet, and mobile screens.</li>
-              <li>📤 <strong>Data export</strong> — JSON export of all data.</li>
-              <li>📥 <strong>Data import</strong> — JSON import to restore or migrate data.</li>
-              <li>📦 <strong>Load sample data</strong> — one-click load of bundled sample data for quick demos / testing.</li>
-              <li>🗑️ <strong>Delete all data</strong> — wipes every record from <code>localStorage</code> after confirmation.</li>
-              <li>🎨 <strong>Theme toggle</strong> — switch between dark / light theme with modern gradient UI.</li>
-              <li>👁️ <strong>Hide amounts</strong> — toggle to blur monetary values for over-the-shoulder privacy.</li>
-              <li>📲 <strong>Install as app</strong> — installable PWA, works offline after first load (requires HTTPS).</li>
-              <li>🔒 <strong>Data &amp; Privacy</strong> — built-in privacy dialog explaining local-only storage, backup recommendations, and device sharing — no data leaves the browser.</li>
-              <li>☕ <strong>Buy Me a Coffee</strong> — optional support link in the overflow menu.</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="ag-sections">
-            <summary>📋 Requirements</summary>
-            <ul>
-              <li>Any modern browser (Chrome, Firefox, Safari, Edge)</li>
-              <li>HTTPS required for PWA installation and offline support</li>
-            </ul>
-            </details>
-            <details class="card-accordion" name="ag-sections">
-            <summary>🚀 Platform &amp; delivery</summary>
-            <ul>
-              <li>Runs in any modern browser — desktop, tablet, or mobile</li>
-              <li>Hosted version available; can also be self-hosted as a static site</li>
-              <li>Installable as a PWA with full offline support after first load</li>
-              <li>Free to use, with no license key or activation</li>
-            </ul>
-            </details>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="demos">
-      <div class="container">
-        <h2>Demos</h2>
+        <h2>Showcase</h2>
         <p class="lede">
           Watch product demos and browse screenshots and sample reports.
         </p>
