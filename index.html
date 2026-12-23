@@ -387,6 +387,26 @@
           </article>
 
           <article class="card">
+            <span class="tag">Tufty 2350 app</span>
+            <h3>Tuftgit</h3>
+            <p style="color: var(--muted); margin: 6px 0 0;">
+              Browse GitHub profiles on the Pimoroni Badgeware Tufty 2350 —
+              contributions, repositories, projects, and more, right on your
+              badge.
+            </p>
+            <ul>
+              <li>Profile overview, contribution calendar, repositories, projects, discussions, packages, and stars</li>
+              <li>Repository code, branches and tags, issues, pull requests, Actions, security alerts, and insights</li>
+              <li>Read-only: your GitHub token stays on the badge, and Tuftgit never writes to GitHub</li>
+            </ul>
+            <div class="actions">
+              <a class="btn primary" href="https://github.com/georgiosnikitas/tuftgit" target="_blank" rel="noopener">View on GitHub</a>
+              <a class="btn" href="#tuftgit-details">Learn more</a>
+              <a class="btn" href="#tuftgit-demo">View photo</a>
+            </div>
+          </article>
+
+          <article class="card">
             <span class="tag">CLI application</span>
             <h3>Commit Whisper</h3>
             <p style="color: var(--muted); margin: 6px 0 0;">
@@ -656,6 +676,59 @@ brew install --cask moodito</code></pre>
             </details>
           </article>
 
+          <article class="card" id="tuftgit-details">
+            <span class="tag">Tuftgit · GitHub profiles on the Pimoroni Tufty 2350</span>
+            <h3>Tuftgit</h3>
+            <p style="color: var(--muted); margin: 6px 0 12px;">
+              Tuftgit lets you browse GitHub profiles on the Pimoroni Badgeware
+              Tufty 2350. It reads profiles, contribution calendars,
+              repositories, and more through GitHub's REST and GraphQL APIs.
+              The badge app is a MicroPython port of a browser simulator and
+              was checked against it screen by screen.
+            </p>
+            <p style="color: var(--text); margin: 12px 0 6px;"><strong>⚙️ Quick start</strong></p>
+            <p style="color: var(--muted); margin: 0 0 12px;">
+              Download <code>tuftgit-&lt;version&gt;.zip</code> from
+              <a href="https://github.com/georgiosnikitas/tuftgit/releases" target="_blank" rel="noopener">GitHub Releases</a>
+              and copy the extracted <code>tuftgit/</code> folder into the
+              badge's <code>apps/</code> folder. Add your Wi-Fi details and a
+              <code>GITHUB_TOKEN</code> to <code>secrets.py</code>, and list the
+              profiles to browse in <code>apps/tuftgit/profiles.json</code>.
+              Eject, and select Tuftgit from the menu. See the
+              <a href="https://github.com/georgiosnikitas/tuftgit" target="_blank" rel="noopener">GitHub repository</a>
+              for full instructions.
+            </p>
+            <details class="card-accordion" name="tg-sections">
+            <summary>✨ Features</summary>
+            <ul>
+              <li><strong>Profiles</strong> — overview with avatar, status, location, and local time; share a profile by QR code; switch between configured profiles</li>
+              <li><strong>Contributions</strong> — yearly contribution calendar with a year picker, plus recent contribution activity</li>
+              <li><strong>Repositories</strong> — browse code by branch or tag with file previews, issues, pull requests, discussions, Actions runs, projects, security alerts, and insights</li>
+              <li><strong>Projects, discussions, packages, and stars</strong> — project boards with views, columns, and cards; discussion threads with nested replies</li>
+              <li><strong>Themes</strong> — Catppuccin Macchiato and Latte</li>
+              <li><strong>Badge-aware header</strong> — Wi-Fi signal strength, battery level, and a clock in your time zone</li>
+              <li><strong>Read-only and private</strong> — the token stays on the badge and is sent only to <code>api.github.com</code>; Tuftgit never writes to GitHub</li>
+            </ul>
+            </details>
+            <details class="card-accordion" name="tg-sections">
+            <summary>📋 Requirements</summary>
+            <ul>
+              <li>A Pimoroni Badgeware Tufty 2350 with about 3.6 MB of free space</li>
+              <li>A 2.4 GHz Wi-Fi network and internet access</li>
+              <li>A classic GitHub personal access token with the <code>repo</code> (or <code>public_repo</code>), <code>read:org</code>, and <code>read:project</code> scopes</li>
+              <li>Optional: Node.js to run the browser simulator</li>
+            </ul>
+            </details>
+            <details class="card-accordion" name="tg-sections">
+            <summary>🚀 Platform &amp; delivery</summary>
+            <ul>
+              <li>MicroPython app installed on the badge from a GitHub release, with a SHA-256 checksum and build-provenance attestation</li>
+              <li>A browser simulator to preview the screens on your computer</li>
+              <li>Open source under the MIT License</li>
+            </ul>
+            </details>
+          </article>
+
           <article class="card" id="commit-whisper-details">
             <span class="tag">Commit Whisper · Deterministic git history analysis</span>
             <h3>Commit Whisper</h3>
@@ -830,6 +903,16 @@ brew install commit-whisper</code></pre>
             <a class="btn" href="https://github.com/georgiosnikitas/tuftcast" target="_blank" rel="noopener" style="margin-top:12px;justify-content:center;">↗ View on GitHub</a>
           </div>
 
+          <div class="card" id="tuftgit-demo">
+            <h3>Tuftgit</h3>
+            <div class="video-wrap">
+              <div style="position:absolute;inset:0;display:flex;background:#0a0a0a;">
+                <a href="tuftgit-badge.jpg" target="_blank" rel="noopener" style="flex:1;background:url('tuftgit-badge.jpg') center/contain no-repeat;" aria-label="Mockup of Tuftgit showing a GitHub profile overview on a Pimoroni Badgeware Tufty 2350"></a>
+              </div>
+            </div>
+            <a class="btn" href="https://github.com/georgiosnikitas/tuftgit" target="_blank" rel="noopener" style="margin-top:12px;justify-content:center;">↗ View on GitHub</a>
+          </div>
+
           <div class="card">
             <h3>Commit Whisper</h3>
             <div class="video-wrap">
@@ -862,7 +945,8 @@ brew install commit-whisper</code></pre>
             Install Brain Break and Commit Whisper from npm or Homebrew, or
             install Moodito with Homebrew on macOS. Open Auto Garage in your
             browser or host it yourself. To use PicoLoco, build and flash the
-            firmware; install Tuftcast on a compatible Tufty 2350 badge.
+            firmware; install Tuftcast and Tuftgit on a compatible Tufty 2350
+            badge.
             Each <a href="#products">product card</a> links to its
             GitHub repository for current instructions and requirements.
           </p>
