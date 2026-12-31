@@ -8,8 +8,8 @@ The [Georgios Nikitas software studio website](https://georgiosnikitas.github.io
 - **[Moodito](https://github.com/georgiosnikitas/moodito)** — macOS menu bar app that uses your webcam to show your current expression as an emoji, with detection running on-device.
 - **[PicoLoco](https://github.com/georgiosnikitas/picoloco)** — Spotify remote firmware for the Raspberry Pi Pico 2 W, with project code under the MIT License.
 - **[TuftLoco](https://github.com/georgiosnikitas/tuftloco)** — Spotify Connect remote app for the Pimoroni Badgeware Tufty 2350.
-- **[Tuftcast](https://github.com/georgiosnikitas/tuftcast)** — Weather station app for the Pimoroni Badgeware Tufty 2350.
-- **[Tuftgit](https://github.com/georgiosnikitas/tuftgit)** — Read-only GitHub profile browser for the Pimoroni Badgeware Tufty 2350.
+- **[TuftCast](https://github.com/georgiosnikitas/tuftcast)** — Weather station app for the Pimoroni Badgeware Tufty 2350.
+- **[TuftGit](https://github.com/georgiosnikitas/tuftgit)** — Read-only GitHub profile browser for the Pimoroni Badgeware Tufty 2350.
 - **[Commit Whisper](https://github.com/georgiosnikitas/commit-whisper)** — Git history analysis CLI with optional AI-generated reports.
 - **[Auto Garage](https://github.com/georgiosnikitas/auto-garage)** — Installable web app for managing customers, vehicles, and service visits at an auto repair garage. It runs in the browser without a backend.
 
@@ -20,7 +20,7 @@ If you find these projects useful, you can support development through [Buy Me a
 - [`index.html`](./index.html) — Landing page with a Buy Me a Coffee section, product details, GitHub links, demos, FAQs, and contact information.
 - [`commit-whisper-sample-report.html`](./commit-whisper-sample-report.html) — Downloadable example of a Commit Whisper report.
 - [`terms.html`](./terms.html) and [`privacy-policy.html`](./privacy-policy.html) — Site policies.
-- Demo media includes videos for Brain Break, TuftLoco, and Auto Garage, the Moodito icon, the PicoLoco console screenshot and board photo, the Tuftcast screen overview and badge photo, and the Tuftgit badge mockup.
+- Demo media includes videos for Brain Break, TuftLoco, and Auto Garage, the Moodito icon, the PicoLoco console screenshot and board photo, the TuftCast screen overview and badge photo, and the TuftGit badge mockup.
 
 ## Hosting
 
